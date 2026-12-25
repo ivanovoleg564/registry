@@ -1,0 +1,22 @@
+﻿{% extends "base.html" %}
+{% block content %}
+<h3>Добавить технику</h3>
+{% if errors %}
+<div class="alert alert-danger">
+  <ul class="mb-0">{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>
+</div>
+{% endif %}
+<form method="post" enctype="multipart/form-data" class="card p-3" style="max-width:500px">
+  <div class="mb-2"><label>Название</label>
+    <input class="form-control" name="name" value="{{ form.get('name','') }}" required></div>
+  <div class="mb-2"><label>Серийный номер</label>
+    <input class="form-control" name="serial" value="{{ form.get('serial','') }}" required></div>
+  <div class="mb-2"><label>Дата покупки</label>
+    <input type="date" class="form-control" name="purchase_date" value="{{ form.get('purchase_date','') }}" required></div>
+  <div class="mb-2"><label>Срок гарантии (месяцев)</label>
+    <input type="number" class="form-control" name="warranty_months" min="1" max="600" value="{{ form.get('warranty_months','12') }}" required></div>
+  <div class="mb-2"><label>Чек</label>
+    <input type="file" class="form-control" name="receipt"></div>
+  <button class="btn btn-primary">Сохранить</button>
+</form>
+{% endblock %}

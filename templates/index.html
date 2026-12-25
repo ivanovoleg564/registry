@@ -1,0 +1,21 @@
+﻿{% extends "base.html" %}
+{% block content %}
+<h3>Список техники</h3>
+{% if items %}
+<table class="table">
+<tr><th>Название</th><th>Серийный №</th><th>Дата</th><th>Мес.</th><th>Конец</th><th>Статус</th><th>Чек</th><th></th></tr>
+{% for it in items %}
+<tr class="{% if it.days < 0 %}table-danger{% elif it.days <= 30 %}table-warning{% endif %}">
+  <td>{{ it.name }}</td>
+  <td>{{ it.serial }}</td>
+  <td>{{ it.purchase_date }}</td>
+  <td>{{ it.warranty_months }}</td>
+  <td>{{ it.end }}</td>
+  <td>{% if it.days < 0 %}истекла{% elif it.days <= 30 %}через {{ it.days }} дн.{% else %}активна{% endif %}</td>
+  <td>{% if it.receipt %}<a href="/receipt/{{ it.receipt }}">файл</a>{% else %}—{% endif %}</td>
+  <td><form method="post" action="/delete/{{ it.id }}"><button class="btn btn-sm btn-danger">×</button></form></td>
+</tr>
+{% endfor %}
+</table>
+{% else %}<p>Пусто.</p>{% endif %}
+{% endblock %}
